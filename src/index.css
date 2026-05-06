@@ -1,0 +1,167 @@
+﻿:root {
+  --text: #4b5563;
+  --text-h: #111827;
+  --bg: #f5f6fb;
+  --surface: #ffffff;
+  --border: #dbe0ee;
+  --accent: #5b6dff;
+  --accent-border: rgba(91, 109, 255, 0.24);
+  --shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+  --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+
+  font: 16px/1.55 var(--sans);
+  letter-spacing: 0.2px;
+  color: var(--text);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 48%, #f5f6fb 100%);
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  padding: 28px;
+}
+
+h1 {
+  font-family: var(--sans);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-h);
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0;
+}
+
+.todo-app {
+  width: min(560px, 100%);
+  padding: 32px;
+  background: var(--surface);
+  border-radius: 28px;
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow);
+}
+
+.app-intro {
+  margin: 0 0 24px;
+  color: #6b7280;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.btn {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  transition: transform 0.12s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.ds-input {
+  font: inherit;
+  border: 1px solid #dae1ee;
+  border-radius: 16px;
+  padding: 14px 16px;
+  background: #f8f9ff;
+  color: var(--text-h);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ds-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(91, 109, 255, 0.12);
+}
+
+.todo-input-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid #e8ecf8;
+  border-radius: 20px;
+  background: var(--surface);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.06);
+}
+
+.todo-item--done {
+  background: #f7f8ff;
+}
+
+.todo-text {
+  cursor: pointer;
+  flex: 1;
+  text-align: left;
+  color: var(--text-h);
+}
+
+.todo-text.completed {
+  text-decoration: line-through;
+  color: #6b7280;
+  opacity: 0.7;
+}
+
+.empty-state {
+  color: #6b7280;
+  opacity: 0.8;
+  padding: 36px 0;
+  text-align: center;
+}
+
+.progress-info {
+  margin-bottom: 20px;
+  color: #6b7280;
+  font-size: 14px;
+}
