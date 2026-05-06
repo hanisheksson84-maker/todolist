@@ -2,13 +2,21 @@ import { useState, useEffect } from 'react'
 
 const STORAGE_KEY = 'todos'
 
+const initialTodos = [
+  { id: 19, text: 'Enjoy your favourite beverage', completed: false },
+  { id: 3, text: 'Learn even more react', completed: false },
+  { id: 13, text: 'Go to the movies', completed: false },
+  { id: 8, text: 'Awake and start the day', completed: false },
+  { id: 12, text: 'Lift heavy stuff', completed: false },
+]
+
 export function useTodos() {
   const [todos, setTodos] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : []
+      return saved ? JSON.parse(saved) : initialTodos
     } catch {
-      return []
+      return initialTodos
     }
   })
 

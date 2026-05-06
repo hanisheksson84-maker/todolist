@@ -4,6 +4,7 @@ A minimal React todo app that saves todos in localStorage.
 
 ## Features
 
+- Hardcoded initial todos fetched from [random-todos API](https://random-todos.azurewebsites.net/api-docs/)
 - Add new todos
 - Toggle completion state
 - Delete todos
